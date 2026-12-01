@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - env:
-          ACTION: ${{github.event.acton}}
+          ACTION: ${{github.event.action}}
           TARGET: ${{github.event.client_payload.env}}
           VERSION: ${{github.event.version}}
         run: |
