@@ -1,0 +1,17 @@
+name: Repository dispatch
+
+on:
+  repository_dispatch:
+    types: [deploy-now]
+
+jobs:
+  handle:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          ACTION: ${{github.event.acton}}
+          TARGET: ${{github.event.client_payload.env}}
+          VERSION: ${{github.event.version}}
+        run: |
+          echo "Event type: $ACTION"
+          echi "Deploy version: $VERSION"
