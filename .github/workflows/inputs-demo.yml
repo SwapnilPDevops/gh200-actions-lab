@@ -1,0 +1,43 @@
+name: Input demo workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Taerget branch to run the workflow on"
+        type: choice
+        options: [main]
+        default: main
+      dry-run:
+        description: "Dry run the workflow"
+        type: boolean
+        default: false
+      replicas:
+        description: "Number of replicas to deploy"
+        type: number
+        default: 1
+      note:
+        description: "Any note to add"
+        type: string
+        required: false
+
+jobs:
+  input-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Print Inputs
+        env:
+          TARGET: ${{inputs.target}}
+          NOTE: ${{inputs.note}}
+        run: |
+          echo "Target branch: ${{env.TARGET}}"
+          echo "Replicas: ${{inputs.replicas}}"
+          echo "Note: ${{env.NOTE}}"
+      - name: Dry run check
+        if: ${{!inputs.dry-run}}
+        run: echo "Real deployment step running"
+
+      - name: Dry Check
+        run: |
+          echo "inputs.dry-run is boolean: ${{inputs.dry-run == true}}"
+          echo "github.event.inputs.dry-run is text: ${{github.event.inputs.dry-run == 'true'}}"
