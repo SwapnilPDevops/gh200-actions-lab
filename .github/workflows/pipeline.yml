@@ -24,6 +24,13 @@ jobs:
           - if: ${{inputs.break-tests}}
             run: echo "All tests passed successfully."
 
+    lint:
+        runs-on: ubuntu-latest
+        needs: [build]
+        steps:
+          - run: echo "Linting the application...."
+          - run: echo "Linting completed sucessfully."
+
     deploy:
         runs-on: ubuntu-latest
         needs: [build,test]
